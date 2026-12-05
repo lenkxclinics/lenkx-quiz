@@ -27,7 +27,7 @@
 
 <script>(function(){
 var EX="https://script.google.com/macros/s/AKfycbwB3NSNA3dmCtvMFHCZ86QOnr_v3GGN6o0OPQ0vZDvrJTgHTeUW--mpIGt2L12mNzntAw/exec";
-var S={name:"",email:"",wa:"",addr:"",h1:"10:00",h2:"19:00",logo:"",dname:"",dspec:"",dphoto:"",svc:{g:{on:1,p:""},c:{on:1,p:""},f:{on:1,p:""},h:{on:0,p:""}},xray:0,labs:0,ins:0};
+var S={name:"",email:"",wa:"",addr:"",h1:"10:00",h2:"19:00",logo:"",dname:"",dspec:"",dphoto:"",fee:"",svc:{g:{on:1,p:""},c:{on:1,p:""},f:{on:1,p:""},h:{on:0,p:""}},xray:0,labs:0,ins:0};
 var ST=1,TOT=11;var app=document.getElementById("app"),pb=document.getElementById("pb"),bk=document.getElementById("bk"),nx=document.getElementById("nx");
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function setP(){pb.style.width=Math.round((ST/(TOT-1))*100)+"%"}
@@ -42,14 +42,14 @@ function render(){var _w=document.querySelector(".wrap");if(_w&&nx.parentElement
  if(ST===5){app.innerHTML="<div class=\"q\">مواعيد العمل؟</div><p class=\"sub\">من الساعة كام لكام؟</p><div class=\"row\"><div><label class=\"lbl\">من</label><input class=\"fld\" id=\"i1\" type=\"time\" value=\""+esc(S.h1)+"\"></div><div><label class=\"lbl\">لـ</label><input class=\"fld\" id=\"i2\" type=\"time\" value=\""+esc(S.h2)+"\"></div></div><div class=\"err\" id=\"er\"></div>";return}
  if(ST===6){app.innerHTML="<div class=\"q\">لوجو العيادة</div><p class=\"sub\">ارفع صورة اللوجو (اختياري، بس بيخلي الشكل أحلى).</p><img class=\"pv\" id=\"pv\" src=\""+esc(S.logo)+"\" style=\"display:"+(S.logo?"block":"none")+"\"><label class=\"upl\"><input type=\"file\" accept=\"image/*\" id=\"i1\" style=\"display:none\"><span>ارفع صورة اللوجو</span></label><div class=\"err\" id=\"er\"></div>";return}
  if(ST===7){app.innerHTML="<div class=\"q\">الدكتور الأول</div><p class=\"sub\">اسمه وتخصصه، وصورته لو حابب.</p><input class=\"fld\" id=\"i1\" placeholder=\"اسم الدكتور\" value=\""+esc(S.dname)+"\"><input class=\"fld\" id=\"i2\" placeholder=\"التخصص (مثال: باطنة)\" value=\""+esc(S.dspec)+"\"><img class=\"pv\" id=\"pv\" src=\""+esc(S.dphoto)+"\" style=\"display:"+(S.dphoto?"block":"none")+"\"><label class=\"upl\"><input type=\"file\" accept=\"image/*\" id=\"i3\" style=\"display:none\"><span>ارفع صورة الدكتور</span></label><div class=\"err\" id=\"er\"></div>";return}
- if(ST===8){var ks=[["g","كشف طوارئ"],["c","استشارات"],["f","متابعة"],["h","كشف منزلي"]];var s="<div class=\"q\">الخدمات وأسعارها</div><p class=\"sub\">فعّل اللي بتقدمه واكتب سعره.</p>";ks.forEach(function(k){var v=S.svc[k[0]];s+="<div class=\"opt\"><label class=\"sw\"><input type=\"checkbox\" data-k=\""+k[0]+"\" "+(v.on?"checked":"")+"><span></span></label><div class=\"nm\">"+k[1]+"</div><input class=\"pr\" data-p=\""+k[0]+"\" inputmode=\"numeric\" placeholder=\"السعر\" value=\""+esc(v.p)+"\"></div>"});app.innerHTML=s+"<div class=\"hint\">اكتب السعر بالجنيه.</div><div class=\"err\" id=\"er\"></div>";return}
+ if(ST===8){var ks=[["g","كشف طوارئ"],["c","استشارات"],["f","متابعة"],["h","كشف منزلي"]];var s="<div class=\"q\">الخدمات وأسعارها</div><p class=\"sub\">فعّل اللي بتقدمه واكتب سعره.</p>";s+="<div class=\"opt\"><div class=\"nm\">كشف</div><input class=\"pr\" data-p=\"fee\" inputmode=\"numeric\" placeholder=\"السعر\" value=\""+esc(S.fee)+"\"></div>";ks.forEach(function(k){var v=S.svc[k[0]];s+="<div class=\"opt\"><label class=\"sw\"><input type=\"checkbox\" data-k=\""+k[0]+"\" "+(v.on?"checked":"")+"><span></span></label><div class=\"nm\">"+k[1]+"</div><input class=\"pr\" data-p=\""+k[0]+"\" inputmode=\"numeric\" placeholder=\"السعر\" value=\""+esc(v.p)+"\"></div>"});app.innerHTML=s+"<div class=\"hint\">اكتب السعر بالجنيه.</div><div class=\"err\" id=\"er\"></div>";return}
  if(ST===9){app.innerHTML="<div class=\"q\">حاجات كمان؟</div><p class=\"sub\">اختار اللي عندك في العيادة.</p>"+opt("xray","أشعة")+opt("labs","تحاليل")+opt("ins","تأمين طبي")+"<div class=\"err\" id=\"er\"></div>";return}
  if(ST===10){app.innerHTML=sum();return}
 }
 function opt(k,t){return "<div class=\"opt\"><label class=\"sw\"><input type=\"checkbox\" data-o=\""+k+"\" "+(S[k]?"checked":"")+"><span></span></label><div class=\"nm\">"+t+"</div></div>"}
 function sum(){var ks=[["g","كشف طوارئ"],["c","استشارات"],["f","متابعة"],["h","كشف منزلي"]];var s="<div class=\"q\">مراجعة أخيرة</div><p class=\"sub\">اتأكد من البيانات وبعدين اعمل عيادتك.</p>";
  s+="<div class=\"opt\"><div class=\"nm\">"+esc(S.name)+"</div></div><div class=\"opt\"><div class=\"nm\" style=\"font-size:14px;color:#8fb0c8\">"+esc(S.email)+" · "+esc(S.wa)+" · "+esc(S.addr)+"</div></div>";
- ks.forEach(function(k){var v=S.svc[k[0]];if(v.on)s+="<div class=\"opt\"><div class=\"nm\">"+k[1]+"</div><div style=\"color:#22d3ee;font-weight:800\">"+(Number(v.p)||0)+" جنيه</div></div>"});
+ s+="<div class=\"opt\"><div class=\"nm\">كشف</div><div style=\"color:#22d3ee;font-weight:800\">"+(Number(S.fee)||0)+" جنيه</div></div>";ks.forEach(function(k){var v=S.svc[k[0]];if(v.on)s+="<div class=\"opt\"><div class=\"nm\">"+k[1]+"</div><div style=\"color:#22d3ee;font-weight:800\">"+(Number(v.p)||0)+" جنيه</div></div>"});
  s+="<div class=\"hint\">التجربة ١٥ يوم مجاناً من غير أي دفع.</div><div class=\"err\" id=\"er\"></div>";return s}
 function grab(){if(ST===1)S.name=(document.getElementById("i1")||{}).value||"";
  if(ST===2)S.email=((document.getElementById("i1")||{}).value||"").trim().toLowerCase();
@@ -57,7 +57,7 @@ function grab(){if(ST===1)S.name=(document.getElementById("i1")||{}).value||"";
  if(ST===4)S.addr=(document.getElementById("i1")||{}).value||"";
  if(ST===5){S.h1=(document.getElementById("i1")||{}).value||S.h1;S.h2=(document.getElementById("i2")||{}).value||S.h2}
  if(ST===7){S.dname=(document.getElementById("i1")||{}).value||"";S.dspec=(document.getElementById("i2")||{}).value||""}
- if(ST===8){[].forEach.call(document.querySelectorAll("[data-k]"),function(c){S.svc[c.getAttribute("data-k")].on=c.checked?1:0});[].forEach.call(document.querySelectorAll("[data-p]"),function(c){S.svc[c.getAttribute("data-p")].p=c.value.replace(/[^0-9]/g,"")})}
+ if(ST===8){[].forEach.call(document.querySelectorAll("[data-k]"),function(c){S.svc[c.getAttribute("data-k")].on=c.checked?1:0});[].forEach.call(document.querySelectorAll("[data-p]"),function(c){var _k=c.getAttribute("data-p");if(_k==="fee"){S.fee=c.value.replace(/[^0-9]/g,"");return}S.svc[_k].p=c.value.replace(/[^0-9]/g,"")})}
  if(ST===9){["xray","labs","ins"].forEach(function(k){var c=document.querySelector("[data-o=\""+k+"\"]");if(c)S[k]=c.checked?1:0})}}
 function valid(){grab();err("");
  if(ST===1&&S.name.trim().length<3){err("اكتب اسم العيادة (٣ حروف على الأقل)");return 0}
@@ -66,14 +66,14 @@ function valid(){grab();err("");
  if(ST===4&&S.addr.trim().length<3){err("اكتب اسم المكان أو العنوان");return 0}
  if(ST===5&&(!S.h1||!S.h2||S.h1>=S.h2)){err("اتأكد إن وقت البداية قبل النهاية");return 0}
  if(ST===7&&S.dname.trim().length<3){err("اكتب اسم الدكتور");return 0}
- if(ST===8){var any=0,bad=0;[["g","كشف طوارئ"],["c","استشارات"],["f","متابعة"],["h","كشف منزلي"]].forEach(function(k){var v=S.svc[k[0]];if(v.on){any++;if(!(Number(v.p)>0)){bad=1;err("اكتب سعر "+k[1])}}});if(!any){err("فعّل خدمة واحدة على الأقل");return 0}if(bad)return 0}
+ if(ST===8){if(!(Number(S.fee)>0)){err("اكتب سعر الكشف");return 0}var any=0,bad=0;[["g","كشف طوارئ"],["c","استشارات"],["f","متابعة"],["h","كشف منزلي"]].forEach(function(k){var v=S.svc[k[0]];if(v.on){any++;if(!(Number(v.p)>0)){bad=1;err("اكتب سعر "+k[1])}}});if(!any){err("فعّل خدمة واحدة على الأقل");return 0}if(bad)return 0}
 
  return 1}
 bk.onclick=function(){if(ST>1){ST--;render()}};
 nx.onclick=function(){if(ST===TOT-1){send();return}if(!valid())return;ST++;render()};
 app.addEventListener("change",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-k")){S.svc[t.getAttribute("data-k")].on=t.checked?1:0}if(t&&t.type==="file"){var cb=t.getAttribute("data-p2");var which=(ST===6)?"logo":"dphoto";shrink(t.files[0],function(d){S[which]=d;var pv=document.getElementById("pv");if(pv&&d){pv.src=d;pv.style.display="block"}})}});
 function send(){grab();nx.disabled=true;nx.textContent="ببعت طلبك…";
-var body={name:S.name,email:S.email,wa:S.wa,addr:S.addr,h1:S.h1,h2:S.h2,dname:S.dname,dspec:S.dspec,svc:S.svc,xray:S.xray,labs:S.labs,ins:S.ins};
+var body={name:S.name,email:S.email,wa:S.wa,addr:S.addr,h1:S.h1,h2:S.h2,dname:S.dname,dspec:S.dspec,svc:S.svc,fee:S.fee,xray:S.xray,labs:S.labs,ins:S.ins};
 if(S.logo&&S.logo.length<250000)body.logo=S.logo;
 if(S.dphoto&&S.dphoto.length<250000)body.dphoto=S.dphoto;
 window.__lkq=function(r){
