@@ -23,7 +23,7 @@
 .ok{color:var(--ok);font-weight:800}.done{text-align:center;padding-top:30px}.done .big{font-size:52px}
 .lnk{display:block;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:8px 0;color:var(--ac);word-break:break-all;text-decoration:none;font-size:14px}
 .nav{flex-direction:column!important;gap:6px}.nav .btn{order:1!important;width:100%!important;flex:none!important}.nav .back{order:2!important;flex:none!important;align-self:center!important;background:transparent!important;border:0!important;color:#8fb0c8!important;font-size:14px!important;font-weight:400!important;padding:4px 10px!important;margin:0!important}
-</style></head><body><div class="wrap"><div class="top"><div class="brand">LENKX<span style="color:#22d3ee">.</span></div><div style="color:#8fb0c8;font-size:13px">تجربة 15 يوم مجاناً</div></div><div class="bar"><i id="pb" style="width: 10%;"></i></div><div id="app"><div class="q">اسم العيادة إيه؟</div><p class="sub">ده اللي هيظهر للبيشنتات على صفحة الحجز.</p><input class="fld" id="i1" placeholder="مثال: عيادة النور" value=""><div class="err" id="er"></div></div><div class="nav"><button class="back" id="bk" style="display: block;">رجوع</button><button class="btn" id="nx">التالي</button></div></div>
+</style></head><body><div class="wrap"><div class="top"><div class="brand" style="display:flex;align-items:center;gap:8px"><svg width="30" height="30" viewBox="0 0 30 30" aria-label="LENKX CLINIC"><rect x="1" y="1" width="28" height="28" rx="8" fill="#0e2233" stroke="#22d3ee" stroke-width="1.6"/><rect x="12.7" y="6.6" width="4.6" height="16.8" rx="1.3" fill="#22d3ee"/><rect x="6.6" y="12.7" width="16.8" height="4.6" rx="1.3" fill="#22d3ee"/></svg><div style="line-height:1.05;text-align:right"><div style="font-weight:800;font-size:17px;letter-spacing:.6px">LENKX</div><div style="font-size:9px;letter-spacing:3.4px;color:#8fb0c8">CLINIC</div></div></div><div style="color:#8fb0c8;font-size:13px">تجربة 15 يوم مجاناً</div></div><div class="bar"><i id="pb" style="width: 10%;"></i></div><div id="app"><div class="q">اسم العيادة إيه؟</div><p class="sub">ده اللي هيظهر للبيشنت على صفحة الحجز.</p><input class="fld" id="i1" placeholder="مثال: عيادة النور" value=""><div class="err" id="er"></div></div><div class="nav"><button class="back" id="bk" style="display: block;">رجوع</button><button class="btn" id="nx">التالي</button></div></div>
 
 <script>(function(){
 var EX="https://script.google.com/macros/s/AKfycbwB3NSNA3dmCtvMFHCZ86QOnr_v3GGN6o0OPQ0vZDvrJTgHTeUW--mpIGt2L12mNzntAw/exec";
@@ -35,9 +35,9 @@ function err(m){var e=document.getElementById("er");if(e)e.textContent=m||""}
 function shrink(f,cb){if(!f){cb("");return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var mx=420,w=im.width,h=im.height;if(w>mx){h=Math.round(h*mx/w);w=mx}var cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);cb(cv.toDataURL("image/jpeg",0.72))};im.src=r.result};r.readAsDataURL(f)}
 function render(){var _w=document.querySelector(".wrap");if(_w&&nx.parentElement!==_w)_w.appendChild(nx.parentElement);setP();bk.style.display=ST>0?"block":"none";nx.textContent=ST===TOT-1?"ابعت طلب عيادتي":"التالي";
  if(ST===0){app.innerHTML="<div class=\"q\">عايز عيادتك تبقى شغالة على النت؟</div><p class=\"sub\">هسألك ٩ أسئلة سريعة، وأنا هعمل كل الإعدادات بنفسي. مش هتحتاج تظبط حاجة. التجربة ١٥ يوم مجاناً.</p><div class=\"hint\">الأسئلة بتاخد دقيقتين.</div>";return}
- if(ST===1){app.innerHTML="<div class=\"q\">اسم العيادة إيه؟</div><p class=\"sub\">ده اللي هيظهر للبيشنتات على صفحة الحجز.</p><input class=\"fld\" id=\"i1\" placeholder=\"مثال: عيادة النور\" value=\""+esc(S.name)+"\"><div class=\"err\" id=\"er\"></div>";return}
+ if(ST===1){app.innerHTML="<div class=\"q\">اسم العيادة إيه؟</div><p class=\"sub\">ده اللي هيظهر للبيشنت على صفحة الحجز.</p><input class=\"fld\" id=\"i1\" placeholder=\"مثال: عيادة النور\" value=\""+esc(S.name)+"\"><div class=\"err\" id=\"er\"></div>";return}
  if(ST===2){app.innerHTML="<div class=\"q\">إيميل العيادة (جيميل)</div><p class=\"sub\">عليه هنشارك شيت الحجوزات وبيانات العيادة.</p><input class=\"fld\" id=\"i1\" inputmode=\"email\" placeholder=\"example@gmail.com\" value=\""+esc(S.email)+"\"><div class=\"hint\">لازم يكون إيميل جيميل عادي (من غير + أو إيميل شركة).</div><div class=\"err\" id=\"er\"></div>";return}
- if(ST===3){app.innerHTML="<div class=\"q\">رقم الموبايل / واتساب؟</div><p class=\"sub\">عليه البيشنتات هيتواصلوا معاك.</p><input class=\"fld\" id=\"i1\" inputmode=\"tel\" placeholder=\"01xxxxxxxxx\" value=\""+esc(S.wa)+"\"><div class=\"err\" id=\"er\"></div>";return}
+ if(ST===3){app.innerHTML="<div class=\"q\">رقم الموبايل / واتساب؟</div><p class=\"sub\">عليه البيشنت هيتواصل معاك.</p><input class=\"fld\" id=\"i1\" inputmode=\"tel\" placeholder=\"01xxxxxxxxx\" value=\""+esc(S.wa)+"\"><div class=\"err\" id=\"er\"></div>";return}
  if(ST===4){app.innerHTML="<div class=\"q\">العيادة فين؟</div><p class=\"sub\">اكتب اسم المكان أو العنوان، وأنا هعمل لينك الخريطة.</p><input class=\"fld\" id=\"i1\" placeholder=\"مثال: مدينة ٦ أكتوبر، الجيزة\" value=\""+esc(S.addr)+"\"><div class=\"err\" id=\"er\"></div>";return}
  if(ST===5){app.innerHTML="<div class=\"q\">مواعيد العمل؟</div><p class=\"sub\">من الساعة كام لكام؟</p><div class=\"row\"><div><label class=\"lbl\">من</label><input class=\"fld\" id=\"i1\" type=\"time\" value=\""+esc(S.h1)+"\"></div><div><label class=\"lbl\">لـ</label><input class=\"fld\" id=\"i2\" type=\"time\" value=\""+esc(S.h2)+"\"></div></div><div class=\"err\" id=\"er\"></div>";return}
  if(ST===6){app.innerHTML="<div class=\"q\">لوجو العيادة</div><p class=\"sub\">ارفع صورة اللوجو (اختياري، بس بيخلي الشكل أحلى).</p><img class=\"pv\" id=\"pv\" src=\""+esc(S.logo)+"\" style=\"display:"+(S.logo?"block":"none")+"\"><label class=\"upl\"><input type=\"file\" accept=\"image/*\" id=\"i1\" style=\"display:none\"><span>ارفع صورة اللوجو</span></label><div class=\"err\" id=\"er\"></div>";return}
@@ -78,11 +78,16 @@ if(S.logo&&S.logo.length<250000)body.logo=S.logo;
 if(S.dphoto&&S.dphoto.length<250000)body.dphoto=S.dphoto;
 window.__lkq=function(r){
  if(!r||!r.ok){nx.disabled=false;nx.textContent="ابعت طلب عيادتي";err((r&&r.error)||"حصلت مشكلة، جرّب تاني");return}
- app.innerHTML="<div class='done'><div class='big'>✅</div><div class='q'>طلبك وصلنا</div><p class='sub'>عيادتك بتتجهز على إيدينا دلوقتي، وكل تفصيلة بتتراجع قبل التسليم.</p><p class='sub'>بيانات الدخول هتوصلك على إيميلك خلال ٢٤ ساعة.</p><div class='hint'>رقم طلبك: "+((r&&r.req)||'')+"</div></div>";
+ app.innerHTML="<div class='done'><div style='display:flex;justify-content:center;margin-bottom:10px'><svg width='44' height='44' viewBox='0 0 30 30' aria-label='LENKX CLINIC'><rect x='1' y='1' width='28' height='28' rx='8' fill='#0e2233' stroke='#22d3ee' stroke-width='1.6'/><rect x='12.7' y='6.6' width='4.6' height='16.8' rx='1.3' fill='#22d3ee'/><rect x='6.6' y='12.7' width='16.8' height='4.6' rx='1.3' fill='#22d3ee'/></svg></div><div class='big'>✅</div><div class='q'>طلبك وصلنا</div><p class='sub'>عيادتك بتتجهز على إيدينا دلوقتي، وكل تفصيلة بتتراجع قبل التسليم.</p><p class='sub'>بيانات الدخول هتوصلك على إيميلك خلال ٢٤ ساعة.</p><div class='hint'>رقم طلبك: "+((r&&r.req)||'')+"</div></div>";
  document.querySelector(".nav").style.display="none";pb.style.width="100%";
 };
-var sc=document.createElement("script");
-sc.src=EX+"?api=quizreq&callback=__lkq&data="+encodeURIComponent(JSON.stringify(body));
-sc.onerror=function(){nx.disabled=false;nx.textContent="ابعت طلب عيادتي";err("مش قادر أوصل للسيرفر، جرّب تاني")};
-document.body.appendChild(sc);}
+var url=EX+"?api=quizreq&callback=__lkq&data="+encodeURIComponent(JSON.stringify(body));
+var tries=0;
+function go(){ tries++; var ctl=window.AbortController?new AbortController():null; var to=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},25000):null;
+ fetch(url,{method:"GET",cache:"no-store",signal:ctl?ctl.signal:undefined})
+ .then(function(r){return r.text()})
+ .then(function(t){ if(to)clearTimeout(to); var m=t.match(/__lkq\(([\s\S]*)\)/); if(!m)throw new Error("bad"); window.__lkq(JSON.parse(m[1])); })
+ .catch(function(){ if(to)clearTimeout(to); if(tries<3){ setTimeout(go,1500); return; } nx.disabled=false; nx.textContent="ابعت طلب عيادتي"; err("الاتصال بالسيرفر بطيء — اضغط تاني"); });
+}
+go();}
 render();})();</script></body></html>
