@@ -78,7 +78,7 @@ if(S.logo&&S.logo.length<250000)body.logo=S.logo;
 if(S.dphoto&&S.dphoto.length<250000)body.dphoto=S.dphoto;
 window.__lkq=function(r){
  if(!r||!r.ok){nx.disabled=false;nx.textContent="ابعت طلب عيادتي";err((r&&r.error)||"حصلت مشكلة، جرّب تاني");return}
- app.innerHTML="<div class='done'><div style='display:flex;justify-content:center;margin-bottom:10px'><svg width='44' height='44' viewBox='0 0 30 30' aria-label='LENKX CLINIC'><rect x='1' y='1' width='28' height='28' rx='8' fill='#0e2233' stroke='#22d3ee' stroke-width='1.6'/><rect x='12.7' y='6.6' width='4.6' height='16.8' rx='1.3' fill='#22d3ee'/><rect x='6.6' y='12.7' width='16.8' height='4.6' rx='1.3' fill='#22d3ee'/></svg></div><div class='big'>✅</div><div class='q'>طلبك وصلنا</div><p class='sub'>عيادتك بتتجهز على إيدينا دلوقتي، وكل تفصيلة بتتراجع قبل التسليم.</p><p class='sub'>بيانات الدخول هتوصلك على إيميلك خلال ٢٤ ساعة.</p><div class='hint'>رقم طلبك: "+((r&&r.req)||'')+"</div></div>";
+ app.innerHTML="<div class='done'><div class='big'>✅</div><div class='q'>طلبك وصلنا</div><p class='sub'>عيادتك بتتجهز على إيدينا دلوقتي، وكل تفصيلة بتتراجع قبل التسليم.</p><p class='sub'>بيانات الدخول هتوصلك على إيميلك خلال ٢٤ ساعة.</p><div class='hint'>رقم طلبك: "+((r&&r.req)||'')+"</div></div>";
  document.querySelector(".nav").style.display="none";pb.style.width="100%";
 };
 var url=EX+"?api=quizreq&callback=__lkq&data="+encodeURIComponent(JSON.stringify(body));
