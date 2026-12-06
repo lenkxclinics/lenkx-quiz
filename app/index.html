@@ -249,6 +249,7 @@ function changePin(){var a=$('sPin1').value.trim(),b=$('sPin2').value.trim();if(
 jget('api=setpin&pin='+enc(PIN)+'&newpin='+enc(a),function(r){if(r&&r.ok){PIN=a;$('sPin1').value='';$('sPin2').value='';toast('تم تغيير الرقم السري ✓')}else{toast('فشل تغيير الرقم')}})}
 if(/[?&]admin(=|&|$)/.test(location.search)){var sc=document.createElement('script');sc.crossOrigin='anonymous';sc.src=API+'?api=adminjs';document.body.appendChild(sc)}
 (function(){var sc=document.createElement('script');sc.crossOrigin='anonymous';sc.src=API+'?api=pagejs';document.body.appendChild(sc)})();
+if(/[?&]dash=1(?:&|$)/.test(location.search)){setTimeout(function(){askPin('dash')},900)}
 render();docChanged(false);refresh();
 </script>
 </body></html>
